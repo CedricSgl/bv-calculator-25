@@ -283,37 +283,33 @@ const App: React.FC = () => {
   const activeProduits = isFullListActive ? produitsFull : produits;
 
   // MODIFIÉ: Initialise les quantités en fonction de la liste active par défaut
-  const [quantites, setQuantites] = useState<number[]>(
-    Array(activeProduits.length).fill(0)
-  );
+  const [quantites, setQuantites] = useState<Record<number, number>>({});
 
   // AJOUT: Gestionnaire pour le changement de Switch
   const handleListToggle = (checked: boolean) => {
     setIsFullListActive(checked);
-    // Détermine la nouvelle liste
-    const newList = checked ? produitsFull : produits;
-    // Réinitialise les quantités pour la nouvelle liste afin d'éviter les erreurs d'index
-    setQuantites(Array(newList.length).fill(0));
-    setValue(""); // Réinitialise également le champ de paiement
   };
 
-  const ajusterQuantite = (index: number, increment: number) => {
-    const nouvellesQuantites = [...quantites];
-    const nouvelleQuantite = nouvellesQuantites[index] + increment;
-
-    nouvellesQuantites[index] = Math.max(nouvelleQuantite, 0);
-    setQuantites(nouvellesQuantites);
+  const ajusterQuantite = (id: number, increment: number) => {
+    setQuantites(prev => {
+      const currentQuantite = prev[id] || 0;
+      const nouvelleQuantite = Math.max(currentQuantite + increment, 0);
+      return {
+        ...prev,
+        [id]: nouvelleQuantite
+      };
+    });
   };
 
   const resetQuantites = () => {
     // MODIFIÉ: Réinitialise les quantités en fonction de la liste actuellement active
-    setQuantites(Array(activeProduits.length).fill(0));
+    setQuantites({});
     setValue("");
   };
 
   // MODIFIÉ: Calcule le total en fonction de la liste active
-  const total = activeProduits.reduce((somme, produit, index) => {
-    const quantite = quantites[index] || 0; // Assure que la quantité existe
+  const total = produitsFull.reduce((somme, produit) => {
+    const quantite = quantites[produit.id] || 0; // Assure que la quantité existe
     return somme + produit.prix * quantite;
   }, 0);
 
@@ -380,9 +376,6 @@ const App: React.FC = () => {
                   <AccordionTrigger>{category}</AccordionTrigger>
                   <AccordionContent>
                     {products.map((produit) => {
-                      const index = activeProduits.findIndex(
-                        (p) => p.id === produit.id
-                      );
                       return (
                         <div
                           key={produit.id}
@@ -400,18 +393,18 @@ const App: React.FC = () => {
                               variant="outline"
                               size="icon"
                               className="h-8 w-8"
-                              onClick={() => ajusterQuantite(index, -1)}
+                              onClick={() => ajusterQuantite(produit.id, -1)}
                             >
                               -
                             </Button>
                             <span className="w-8 text-center text-lg font-medium">
-                              {quantites[index]}
+                              {quantites[produit.id] || 0}
                             </span>
                             <Button
                               variant="outline"
                               size="icon"
                               className="h-8 w-8"
-                              onClick={() => ajusterQuantite(index, 1)}
+                              onClick={() => ajusterQuantite(produit.id, 1)}
                             >
                               +
                             </Button>
@@ -424,7 +417,7 @@ const App: React.FC = () => {
               ))}
             </Accordion>
           ) : (
-            activeProduits.map((produit, index) => (
+            activeProduits.map((produit) => (
               <div
                 key={produit.id}
                 className="flex items-center justify-between rounded-lg p-0 hover:bg-muted"
@@ -441,18 +434,18 @@ const App: React.FC = () => {
                     variant="outline"
                     size="icon"
                     className="h-8 w-8"
-                    onClick={() => ajusterQuantite(index, -1)}
+                    onClick={() => ajusterQuantite(produit.id, -1)}
                   >
                     -
                   </Button>
                   <span className="w-8 text-center text-lg font-medium">
-                    {quantites[index]}
+                    {quantites[produit.id] || 0}
                   </span>
                   <Button
                     variant="outline"
                     size="icon"
                     className="h-8 w-8"
-                    onClick={() => ajusterQuantite(index, 1)}
+                    onClick={() => ajusterQuantite(produit.id, 1)}
                   >
                     +
                   </Button>
