@@ -43,41 +43,40 @@ type Produit = {
 
 // MODIFIÉ: Ajout des icônes à chaque objet
 const produits: Produit[] = [
-  { id: 1, nom: "Bières au fut", prix: 2.5, icon: Barrel },
+  { id: 1, nom: "Bières au fut", prix: 3, icon: Barrel },
   {
     id: 4,
-    nom: "Bières Légères / Sans Alcool",
+    nom: "Bières Légères (<6%) / Sans Alcool",
     prix: 3.5,
     icon: Beer,
   },
   { id: 5, nom: "Autres Bières", prix: 4, icon: Beer },
-  { id: 6, nom: "Grandes Bières", prix: 9, icon: Hop }, // Icône de bouteille
+  { id: 6, nom: "Grandes Bières", prix: 10, icon: Hop }, // Icône de bouteille
   { id: 7, nom: "Verre de vin", prix: 3, icon: Grape },
-  { id: 9, nom: "Bouteille de vin", prix: 12, icon: Wine },
+  { id: 9, nom: "Bouteille de vin", prix: 15, icon: Wine },
   { id: 10, nom: "Boissons chaudes", prix: 2, icon: Coffee },
   { id: 11, nom: "Limo / Eau pet / Jus", prix: 1.5, icon: GlassWater },
   { id: 12, nom: "Coca", prix: 2, icon: CupSoda },
   { id: 13, nom: "Chips", prix: 1.5, icon: Package },
-  { id: 14, nom: "Tarte sucrée", prix: 3.5, icon: CakeSlice },
+  { id: 14, nom: "Tarte sucrée", prix: 4, icon: CakeSlice },
   { id: 15, nom: "Soupe et pain", prix: 5, icon: Soup },
   { id: 16, nom: "Assiette Apéro", prix: 6, icon: Pizza }, // ERREUR CORRIGÉE
-  { id: 17, nom: "Croque (1 pièce)", prix: 5, icon: Sandwich },
-  { id: 19, nom: "Croque (2 pièces)", prix: 8, icon: Sandwich },
-  { id: 18, nom: "Plat du WE", prix: 12, icon: UtensilsCrossed },
+  { id: 17, nom: "Croque Monsieur", prix: 7, icon: Sandwich },
+  { id: 18, nom: "Plat du WE", prix: 12.5, icon: UtensilsCrossed },
 ];
 
 // MODIFIÉ: Ajout des icônes à chaque objet
 const produitsFull: Produit[] = [
   {
     id: 1,
-    nom: "La trappe Puur",
-    prix: 2.5,
+    nom: "La grisette",
+    prix: 3,
     icon: Barrel,
     category: "Bières au fût",
   },
   {
     id: 2,
-    nom: 'La Bierbeek "Saison"',
+    nom: "L'ornoise", //'La Bierbeek "Saison"',
     prix: 2.5,
     icon: Barrel,
     category: "Bières au fût",
@@ -91,7 +90,7 @@ const produitsFull: Produit[] = [
   },
   {
     id: 4,
-    nom: "Taras Boulba",
+    nom: "Trotinette",
     prix: 3.5,
     icon: Beer,
     category: "Bières en bouteille",
@@ -105,15 +104,15 @@ const produitsFull: Produit[] = [
   },
   {
     id: 6,
-    nom: "La Tharée Légère",
-    prix: 4,
+    nom: "Taras Boulba",
+    prix: 3.5,
     icon: Beer,
     category: "Bières en bouteille",
   },
   {
     id: 7,
-    nom: "Tongerlo Blonde",
-    prix: 4,
+    nom: "La Tharée Légère",
+    prix: 3.5,
     icon: Beer,
     category: "Bières en bouteille",
   },
@@ -126,41 +125,48 @@ const produitsFull: Produit[] = [
   },
   {
     id: 9,
-    nom: "Jambe de bois",
+    nom: "Fée Steve",
     prix: 4,
     icon: Beer,
     category: "Bières en bouteille",
   },
   {
     id: 10,
-    nom: "Natte Lore",
+    nom: "Rochefort Triple",
     prix: 4,
     icon: Beer,
     category: "Bières en bouteille",
   },
   {
     id: 11,
-    nom: "Witkap Pater Brune",
+    nom: "Tharée Triple",
     prix: 4,
     icon: Beer,
     category: "Bières en bouteille",
   },
   {
     id: 12,
+    nom: "Jambe de bois",
+    prix: 4,
+    icon: Beer,
+    category: "Bières en bouteille",
+  },
+  {
+    id: 13,
+    nom: "Witkap Pater Brune",
+    prix: 4,
+    icon: Beer,
+    category: "Bières en bouteille",
+  },
+  {
+    id: 14,
     nom: "La Lustrée (Tharée)",
     prix: 9,
     icon: Hop,
     category: "Grandes bouteilles",
   },
   {
-    id: 13,
-    nom: "La Tharée Triple",
-    prix: 9,
-    icon: Hop,
-    category: "Grandes bouteilles",
-  },
-  {
-    id: 14,
+    id: 145,
     nom: "Lupulus Blonde",
     prix: 9,
     icon: Hop,
@@ -171,14 +177,14 @@ const produitsFull: Produit[] = [
   {
     id: 17,
     nom: "Bouteille de blanc",
-    prix: 12,
+    prix: 15,
     icon: BottleWine,
     category: "Vins",
   },
   {
     id: 18,
     nom: "Bouteille de rouge",
-    prix: 12,
+    prix: 15,
     icon: BottleWine,
     category: "Vins",
   },
@@ -205,9 +211,16 @@ const produitsFull: Produit[] = [
     icon: GlassWater,
     category: "Softs",
   },
-  { id: 24, nom: "Jus", prix: 1.5, icon: CupSoda, category: "Softs" },
   {
-    id: 25,
+    id: 24,
+    nom: "Thé glacé maison",
+    prix: 1.5,
+    icon: GlassWater,
+    category: "Softs",
+  },
+  { id: 25, nom: "Jus", prix: 1.5, icon: CupSoda, category: "Softs" },
+  {
+    id: 26,
     nom: "Eau pétillante",
     prix: 1.5,
     icon: GlassWater,
@@ -225,7 +238,7 @@ const produitsFull: Produit[] = [
   {
     id: 30,
     nom: "Tarte sucrée",
-    prix: 3.5,
+    prix: 4,
     icon: CakeSlice,
     category: "Petite restauration",
   },
@@ -252,22 +265,15 @@ const produitsFull: Produit[] = [
   },
   {
     id: 34,
-    nom: "Croque (1 pièce)",
-    prix: 5,
+    nom: "Croque",
+    prix: 7,
     icon: Sandwich,
     category: "Petite restauration",
   },
   {
     id: 35,
-    nom: "Croque (2 pièces)",
-    prix: 8,
-    icon: Sandwich,
-    category: "Petite restauration",
-  },
-  {
-    id: 36,
     nom: "Plat du week-end",
-    prix: 12,
+    prix: 12.5,
     icon: UtensilsCrossed,
     category: "Petite restauration",
   },
@@ -291,12 +297,12 @@ const App: React.FC = () => {
   };
 
   const ajusterQuantite = (id: number, increment: number) => {
-    setQuantites(prev => {
+    setQuantites((prev) => {
       const currentQuantite = prev[id] || 0;
       const nouvelleQuantite = Math.max(currentQuantite + increment, 0);
       return {
         ...prev,
-        [id]: nouvelleQuantite
+        [id]: nouvelleQuantite,
       };
     });
   };
@@ -363,14 +369,17 @@ const App: React.FC = () => {
           {isFullListActive ? (
             <Accordion type="multiple" className="w-full">
               {Object.entries(
-                produitsFull.reduce((acc, produit) => {
-                  const category = produit.category || "Autre";
-                  if (!acc[category]) {
-                    acc[category] = [];
-                  }
-                  acc[category].push(produit);
-                  return acc;
-                }, {} as Record<string, Produit[]>)
+                produitsFull.reduce(
+                  (acc, produit) => {
+                    const category = produit.category || "Autre";
+                    if (!acc[category]) {
+                      acc[category] = [];
+                    }
+                    acc[category].push(produit);
+                    return acc;
+                  },
+                  {} as Record<string, Produit[]>,
+                ),
               ).map(([category, products]) => (
                 <AccordionItem value={category} key={category}>
                   <AccordionTrigger>{category}</AccordionTrigger>
